@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Webdoc</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <style>
+      @import "https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700";
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff;
+}
+
+p {
+    font-family: 'Poppins', sans-serif;
+    /* font-size: 1.1em; */
+    font-weight: 300;
+    line-height: 1.7em;
+    color: #575757;
+}
+
+h1,
+h2,
+h4,
+h5,
+h6 {
+    color: #373737
+}
+
+h4 {
+    font-size: 16px;
+}
+
+a,
+a:hover,
+a:focus {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.navbar {
+    padding: 15px 10px;
+    background: #fff;
+    border: none;
+    border-radius: 0;
+    margin-bottom: 40px;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-btn {
+    box-shadow: none;
+    outline: none !important;
+    border: none;
+}
+
+.line {
+    width: 100%;
+    height: 1px;
+    border-bottom: 1px dashed #ddd;
+    margin: 40px 0;
+}
+
+
+/* ---------------------------------------------------
+    SIDEBAR STYLE
+----------------------------------------------------- */
+
+.wrapper {
+    display: flex;
+    align-items: stretch;
+}
+
+#sidebar {
+    min-width: 250px;
+    max-width: 250px;
+    background: #4a4b50;
+    color: #fff;
+    transition: all 0.3s;
+}
+
+#sidebar.active {
+    margin-left: -250px;
+}
+
+#sidebar .sidebar-header {
+    padding: 20px;
+    background: #2b2c2f;
+}
+
+.sidebar-header h3 {
+    color: #fff
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+    border-bottom: 1px solid #47748b;
+}
+
+#sidebar ul p {
+    color: #fff;
+    padding: 10px;
+}
+
+#sidebar ul li a {
+    padding: 10px;
+    font-size: 1.1em;
+    display: block;
+}
+
+#sidebar ul li a:hover {
+    color: #fff;
+    background: #2b2c2f;
+}
+
+#sidebar ul li.active>a,
+a[aria-expanded="true"] {
+    color: #fff;
+    background: #2b2c2f;
+}
+
+a[data-toggle="collapse"] {
+    position: relative;
+}
+
+a[aria-expanded="false"]::before,
+a[aria-expanded="true"]::before {
+    content: '\e259';
+    display: block;
+    position: absolute;
+    right: 20px;
+    font-family: 'Glyphicons Halflings';
+    font-size: 0.6em;
+}
+
+a[aria-expanded="true"]::before {
+    content: '\e260';
+}
+
+ul ul a {
+    font-size: 0.9em !important;
+    padding-left: 30px !important;
+    /* background: #6d7fcc; */
+}
+
+ul.CTAs {
+    padding: 20px;
+}
+
+ul.CTAs a {
+    text-align: center;
+    font-size: 0.9em !important;
+    display: block;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+a.download {
+    background: #fff;
+    color: #7386D5;
+}
+
+a.article,
+a.article:hover {
+    background: #6d7fcc !important;
+    color: #fff !important;
+}
+
+
+/* ---------------------------------------------------
+    CONTENT STYLE
+----------------------------------------------------- */
+
+#content {
+    /* padding: 20px; */
+    min-height: 100vh;
+    transition: all 0.3s;
+}
+
+.bg_grey {
+    background: #f1f1f1;
+}
+
+.left_sec .bg_grey {
+    background: #f1f1f1;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.left_sec {
+    background: #fff;
+    padding: 20px;
+    border-top: 1px dashed #c2cdd3
+}
+
+.right_sec {
+    background: #e5ebee;
+    padding: 40px 30px;
+}
+
+.left_sec h1 {
+    padding: 15px;
+    background: #f1f1f1;
+    margin-bottom: 20px;
+    font-size: 21px;
+    /* border-bottom: 1px solid #ddd; */
+}
+
+.right_sec p {
+    margin: 10px 0
+}
+
+.right_sec h3 {
+    padding: 10px 15px;
+    background: #c2cdd3;
+    margin: 30px 0;
+    font-size: 14px;
+    padding: 13px;
+    border-top: 1px solid #9fa5a8;
+    border-bottom: 1px solid #919597;
+}
+
+pre {
+    background: transparent;
+    color: #575757;
+    border: none;
+    padding: 0
+}
+
+table th,
+table td {
+    font-size: 12px;
+}
+
+
+/* ---------------------------------------------------
+    MEDIAQUERIES
+----------------------------------------------------- */
+
+.side_bar {
+    position: fixed;
+    height: 100%;
+}
+
+@media (min-width: 768px) {
+    .no-padding {
+        padding: 0
+    }
+}
+
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: -250px;
+    }
+    #sidebar.active {
+        margin-left: 0;
+    }
+    #sidebarCollapse span {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) and (max-width:992px) {}
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar Holder -->
+        <div class="col-md-3 col-lg-2 col-sm-3 no-padding">
+            <nav id="sidebar" class="side_bar">
+                <div class="sidebar-header">
+                    <h3>Logo</h3>
+                </div>
+
+                <ul class="list-unstyled components">
+                    <!-- <p>Webhooks</p> -->
+                    <li class="active">
+                        <a href="#pageSubmenu" data-toggle="collapse" aria-expanded="false">Webhooks</a>
+                        <ul class="collapse list-unstyled in" id="pageSubmenu">
+                            <li><a href="#usase">Usase</a></li>
+                            <li><a href="#event">Events</a></li>
+                            <li><a href="#">Call New</a></li>
+                            <li><a href="#">Call Scheduled</a></li>
+                            <li>
+                                <a href="#">Call Missed</a>
+                            </li>
+                            <li>
+                                <a href="#">Call Claimed</a>
+                            </li>
+                            <li>
+                                <a href="#">Call Connected</a>
+                            </li>
+                            <li>
+                                <a href="#">Call Finished</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <!-- <li>
+                        
+                        <a href="#pageSubmenu" data-toggle="collapse" aria-expanded="false">Pages</a>
+                        <ul class="collapse list-unstyled" id="pageSubmenu">
+                            <li><a href="#">Page 1</a></li>
+                            <li><a href="#">Page 2</a></li>
+                            <li><a href="#">Page 3</a></li>
+                        </ul>
+                    </li> -->
+
+
+                </ul>
+
+                <!-- <ul class="list-unstyled CTAs">
+                    <li><a href="#" class="download">Download </a></li>
+                    <li><a href="#" class="article">article</a></li>
+                </ul> -->
+            </nav>
+        </div>
+
+        <!-- Page Content Holder -->
+        <div class="col-md-9 col-lg-10 col-sm-9">
+            <div id="content">
+                <div class="row" id="usase">
+                    <div class="col-sm-6  left_sec">
+                        <h1>Rpi Reset</h1>
+                        <div class="col-md-12 ">
+                            <h4>Usage 1</h4>
+                            <p>Every time an event occurs in our system, we could notify you about this using outgoing webhooks. All you need is a simple web server that allows to receive incoming POST requests and is able to parse JSON in order to read
+                                data.
+                            </p>
+                        </div>
+
+                        <div class="line col-md-12"></div>
+                    </div>
+                    <div class="col-sm-6  right_sec">
+                        <h3>Usage</h3>
+                        <p>ngrok http 80 dummy</p>
+                        <h3>Usage</h3>
+                        <p>
+                            <pre>{
+                                "data" : {
+                                           "event": "",
+                                           "call_id": "",
+                                           "widget_id": "",
+                                           "lead_phone": "",
+                                           "visitor_city": "",
+                                           "visitor_timezone": "",
+                                           "visitor_url": "",
+                                           "referral_url": "",
+                                           "department": "",
+                                           "dynamic_number": "",
+                                           "gaclientid": "",
+                                           "created": "",
+                                   }    
+                         }                                                
+                         </pre>
+                        </p>
+
+                        <div class="line col-md-12"></div>
+
+                    </div>
+                </div>
+                <div class="row" id="event">
+                    <div class="col-sm-6  left_sec">
+                        <h1>Rpi Event</h1>
+                        <div class="col-md-12 ">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th witdh="20%">Head1</th>
+                                        <th witdh="80%">Head2</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>This is td</td>
+                                        <td>This is td</td>
+                                    </tr>
+                                    <tr>
+                                        <td>This is td</td>
+                                        <td>This is td</td>
+                                    </tr>
+                                    <tr>
+                                        <td>This is td</td>
+                                        <td>This is td</td>
+                                    </tr>
+                                    <tr>
+                                        <td>This is td</td>
+                                        <td>This is td</td>
+                                    </tr>
+                                    <tr>
+                                        <td>This is td</td>
+                                        <td>This is td</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="line col-md-12"></div>
+                    </div>
+                    <div class="col-sm-6  right_sec">
+                        <h3>Usage</h3>
+                        <p>ngrok http 80 dummy</p>
+                        <h3>Usage</h3>
+                        <p>
+                            <pre>{
+                                    "data" : {
+                                               "event": "",
+                                               "call_id": "",
+                                               "widget_id": "",
+                                               "lead_phone": "",
+                                               "visitor_city": "",
+                                               "visitor_timezone": "",
+                                               "visitor_url": "",
+                                               "referral_url": "",
+                                               "department": "",
+                                               "dynamic_number": "",
+                                               "gaclientid": "",
+                                               "created": "",
+                                       }    
+                             }                                                
+                             </pre>
+                        </p>
+
+                        <div class="line col-md-12"></div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6  left_sec">
+                        <h1>Rpi Reset</h1>
+                        <div class="col-md-12 ">
+                            <h4>Usage 1</h4>
+                            <p>Every time an event occurs in our system, we could notify you about this using outgoing webhooks. All you need is a simple web server that allows to receive incoming POST requests and is able to parse JSON in order to read
+                                data.
+                            </p>
+                        </div>
+
+                        <div class="line col-md-12"></div>
+                    </div>
+                    <div class="col-sm-6  right_sec">
+                        <h3>Usage</h3>
+                        <p>ngrok http 80 dummy</p>
+                        <h3>Usage</h3>
+                        <p>
+                            <pre>{
+                                        "data" : {
+                                                   "event": "",
+                                                   "call_id": "",
+                                                   "widget_id": "",
+                                                   "lead_phone": "",
+                                                   "visitor_city": "",
+                                                   "visitor_timezone": "",
+                                                   "visitor_url": "",
+                                                   "referral_url": "",
+                                                   "department": "",
+                                                   "dynamic_number": "",
+                                                   "gaclientid": "",
+                                                   "created": "",
+                                           }    
+                                 }                                                
+                                 </pre>
+                        </p>
+
+                        <div class="line col-md-12"></div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-1.12.0.min.js"></script>
+    <!-- Bootstrap Js CDN -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#sidebarCollapse').on('click', function() {
+                $('#sidebar').toggleClass('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
