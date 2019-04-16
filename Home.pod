@@ -76,7 +76,7 @@ a:focus {
 }
 
 #sidebar {
-    min-width: 250px;
+    min-width: 225px;
     max-width: 250px;
     background: #4a4b50;
     color: #fff;
@@ -287,18 +287,10 @@ table td {
                             <li><a href="#events">Events</a></li>
                             <li><a href="#callNew">Call New</a></li>
                             <li><a href="#callScheduled">Call Scheduled</a></li>
-                            <li>
-                                <a href="#callMissed">Call Missed</a>
-                            </li>
-                            <li>
-                                <a href="#callClaimed">Call Claimed</a>
-                            </li>
-                            <li>
-                                <a href="#callConnected">Call Connected</a>
-                            </li>
-                            <li>
-                                <a href="#callFinished">Call Finished</a>
-                            </li>
+                            <li><a href="#callMissed">Call Missed</a></li>
+                            <li><a href="#callClaimed">Call Claimed</a></li>
+                            <li><a href="#callConnected">Call Connected</a></li>
+                            <li><a href="#callFinished">Call Finished</a></li>
                         </ul>
                     </li>
                    
@@ -317,7 +309,7 @@ table td {
                         <h1>Webhooks</h1>
                         <div class="col-md-12 ">
                             <h4>Overview</h4>
-                            <p>Every time an event occurs in our system, we could notify you about this using outgoing webhooks. 
+                            <p>When one of these events fired , we'll send you json in your webhook url that you have provided. 
                                 All you need is a simple web server that allows to receive incoming POST requests and is able to parse JSON in order to read data.
                             </p>
                         </div>
@@ -334,7 +326,9 @@ table td {
                 <div class="row" id="events">
                     <div class="col-sm-6  left_sec">
                         <h1>Events</h1>
+                      
                         <div class="col-md-12 ">
+                        <p>In webhook panel you can select which events you would like to receive.</p>
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
@@ -345,27 +339,27 @@ table td {
                                 <tbody>
                                       <tr>
                                         <td>call.new</td>
-                                        <td>Call was ordered immediately.</td>
+                                        <td>When new call genrated.</td>
                                     </tr>
                                     <tr>
                                         <td>call.scheduled</td>
-                                        <td>Call was scheduled by your customer.</td>
+                                        <td>When customer scheduled the call.</td>
                                     </tr>
                                     <tr>
                                         <td>call.missed</td>
-                                        <td>Call from your customer was missed, because there were no available agents.</td>
+                                        <td>When there is no available agents.</td>
                                     </tr>
                                     <tr>
                                         <td>call.claimed</td>
-                                        <td> Call was successfully completed.</td>
+                                        <td>When call is claimed by agent.</td>
                                     </tr>
                                     <tr>
                                         <td>call.connected</td>
-                                        <td>Call was successfully completed.</td>
+                                        <td>When call is connected to  the customer.</td>
                                     </tr>
                                     <tr>
                                         <td>call.finished</td>
-                                        <td>Call was successfully completed.</td>
+                                        <td>When call is successfully completed.</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -385,7 +379,7 @@ table td {
                         <h1>call.new</h1>
                         <div class="col-md-12 ">
                            
-                            <p>This event is fired when a call was requested by your customer.
+                            <p>This event is fired when customer requested to call.
                             </p>
                         </div>
 
@@ -393,22 +387,23 @@ table td {
                     </div>
                     <div class="col-sm-6  right_sec">
 
-                        <h3>Response</h3>
+                        <h3>Response :</h3>
                         <p>
- <pre> {
-         'event':'call.new'
-         'call_id':'142'
-         'widget_id':'5000'
-         'lead_phone':'+919876543210'
-         'visitor_city':'Panchkula'
-         'visitor_timezone':'Asia/Kolkata'
-         visitor_url':'https://vinay.letteriq.com/fake/vinay'
-         'referral_url':''
-         'department':''
-         'dynamic_number':''
-         'gaclientid':'118614583.1553841794'
-         'created':'2019-04-15T11:30:01.000Z'
-      }                                                  
+ <pre>
+  {
+    'event':'call.new'
+    'call_id':'142'
+    'widget_id':'5000'
+    'lead_phone':'+919876543210'
+    'visitor_city':'Panchkula'
+    'visitor_timezone':'Asia/Kolkata'
+    'visitor_url':'https://responseiq.com/'
+    'referral_url':''
+    'department':''
+    'dynamic_number':''
+    'gaclientid':'118614583.1553841794'
+    'created':'2019-04-15T11:30:01.000Z'
+ }                                                  
   </pre>                    
                         </p>
 
@@ -421,7 +416,7 @@ table td {
                             <h1>call.scheduled</h1>
                             <div class="col-md-12 ">
                                
-                                <p>This event is fired when a call was scheduled by your customer.
+                                <p>This event is fired when a call scheduled by customer.
                                 </p>
                             </div>
     
@@ -429,24 +424,23 @@ table td {
                         </div>
                         <div class="col-sm-6  right_sec">
     
-                            <h3>Response:</h3>
+                            <h3>Response :</h3>
                             <p>
 <pre>      
-     {
-        "event": "",
-        "call_id": "",
-        "widget_id": "",
-        "lead_phone": "",
-        "visitor_city": "",
-        "visitor_timezone": "",
-        "visitor_url": "",
-        "referral_url": "",
-        "department": "",
-        "dynamic_number": "",
-        "scheduled_for": ""
-        "created": "",  
-    }                       
-                                                                                
+ {
+   "event": "",
+   "call_id": "",
+   "widget_id": "",
+   "lead_phone": "",
+   "visitor_city": "",
+   "visitor_timezone": "",
+   "visitor_url": "",
+   "referral_url": "",
+   "department": "",
+   "dynamic_number": "",
+   "scheduled_for": ""
+   "created": "",  
+ }                                                                                                      
 </pre>                                
                             </p>
                      <div class="line col-md-12"></div>
@@ -458,7 +452,7 @@ table td {
                             <h1>call.missed</h1>
                             <div class="col-md-12 ">
                                
-                                <p>This event is fired when a call was missed by your customer or your agents.
+                                <p>This event is fired when a call missed by agents.
                                 </p>
                             </div>
     
@@ -468,18 +462,18 @@ table td {
     
                             <h3>Response</h3>
                             <p>
-  <pre>      
-      {
-        'event':'call.missed'
-        'call_id':'141'
-        'widget_id':'5000'
-        'lead_phone':'+919876543210'
-        'callstatus':'Missed by customer - agent hangup'
-        'retry_attempts':'0'
-        'created':'2019-04-12T20:07:46.000Z'
-      }   
+<pre>      
+ {
+    'event':'call.missed'
+    'call_id':'141'
+    'widget_id':'5000'
+    'lead_phone':'+919876543210'
+    'callstatus':'Missed by customer - agent hangup'
+    'retry_attempts':'0'
+    'created':'2019-04-12T20:07:46.000Z'
+ }   
                                                                                                          
-  </pre>
+</pre>
                             </p>
     
                             <div class="line col-md-12"></div>
@@ -491,7 +485,7 @@ table td {
                             <h1>call.claimed</h1>
                             <div class="col-md-12 ">
                                
-                                <p>This event is fired when a call was claimed by agent.
+                                <p>This event is fired when a call claimed by agent.
                                 </p>
                             </div>
     
@@ -499,22 +493,22 @@ table td {
                         </div>
                         <div class="col-sm-6  right_sec">
     
-                            <h3>Response</h3>
+                            <h3>Response :</h3>
                             <p>
 <pre>      
-      {
-        'event':'Widget'
-        'call_id':'142'
-        'agent_id':'1'
-        'widget_id':'5000'
-        'lead_phone':'+919876543210'
-        'agent_name':'John'
-        'agent_email':'john@responseiq.com'
-        'agent_phone':'9876543210'
-        'agent_extension':''
-        'callstatus':'MissedCustomer'
-        'created':'2019-04-15T11:30:42.000Z'
-      }    
+ {
+    'event':'Widget'
+    'call_id':'142'
+    'agent_id':'1'
+    'widget_id':'5000'
+    'lead_phone':'+919876543210'
+    'agent_name':'John'
+    'agent_email':'john@responseiq.com'
+    'agent_phone':'9876543210'
+    'agent_extension':''
+    'callstatus':'MissedCustomer'
+    'created':'2019-04-15T11:30:42.000Z'
+ }    
                                                                                                          
  </pre>
                             </p>
@@ -528,7 +522,7 @@ table td {
                             <h1>call.connected</h1>
                             <div class="col-md-12 ">
                                
-                                <p>This event is fired when a call was successfully completed.
+                                <p>This event is fired when a call connected to customer.
                                 </p>
                             </div>
     
@@ -536,20 +530,20 @@ table td {
                         </div>
                         <div class="col-sm-6  right_sec">
     
-                            <h3>Response</h3>
+                            <h3>Response :</h3>
                             <p>
 <pre>      
-     {
-        'event':'call.connected'
-        'type':'Widget'
-        'call_id':'142'
-        'agent_id':'1'
-        'widget_id':'5000'
-        'lead_phone':'+917889096665'
-        'callstatus':'Call in progress'
-        'retry_attempts':'1'
-        'created':'2019-04-15T11:30:54.000Z'
-     }   
+ {
+   'event':'call.connected'
+   'type':'Widget'
+   'call_id':'142'
+   'agent_id':'1'
+   'widget_id':'5000'
+   'lead_phone':'+917889096665'
+   'callstatus':'Call in progress'
+   'retry_attempts':'1'
+   'created':'2019-04-15T11:30:54.000Z'
+ }   
                                                                                                          
  </pre>
                             </p>
@@ -563,7 +557,7 @@ table td {
                             <h1>call.finished</h1>
                             <div class="col-md-12 ">
                                
-                                <p>This event is fired when a call was  completely finished.
+                                <p>This event is fired when a call was completely finished.
                                 </p>
                             </div>
     
@@ -571,22 +565,22 @@ table td {
                         </div>
                         <div class="col-sm-6  right_sec">
     
-                            <h3>Response</h3>
+                            <h3>Response :</h3>
                             <p>
 <pre>      
-     {
-        'event':'call.finished'
-        'wtype':'Widget'
-        'call_id':'142'
-        'agent_id':'1'
-        'widget_id':'5000'
-        'lead_phone':'+919876543210'
-        'recording':'https://storage.googleapis.com/storage.responseiq.com/recordings/50ce2dbb837174df35e4c828ba343f31_lead.wav'
-        'duration':'0'
-        'retry_attempts':'1'
-        'callstatus':'completed'
-        'created':'2019-04-15T11:31:22.000Z'
-     }         
+ {
+   'event':'call.finished'
+   'wtype':'Widget'
+   'call_id':'142'
+   'agent_id':'1'
+   'widget_id':'5000'
+   'lead_phone':'+919876543210'
+   'recording':'https://storage.googleapis.com/storage.responseiq.com/recordings/50ce2d828ba343f31_lead.wav'
+   'duration':'0'
+   'retry_attempts':'1'
+   'callstatus':'completed'
+   'created':'2019-04-15T11:31:22.000Z'
+ }         
                                                                                                          
  </pre>
                             </p>
